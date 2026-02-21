@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.R Flowers | Hyderabad's Premium Floral & Decor Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #bc6c25;
+            --secondary: #606c38;
+            --bg-cream: #fefae0;
+            --accent: #dda15e;
+            --dark: #283618;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--dark);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .brand-font { font-family: 'Playfair Display', serif; }
+
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            background-color: rgba(254, 250, 224, 0.9);
+        }
+
+        .category-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 w-full z-50 border-b border-[#dda15e]/20">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="brand-font text-3xl font-bold tracking-tighter text-[#606c38] cursor-pointer" onclick="showPage('home-page')">S.R Flowers</div>
+            
+            <div class="hidden md:flex space-x-10 font-medium text-xs uppercase tracking-[0.2em]">
+                <button onclick="showPage('home-page')" class="nav-link hover:text-[#bc6c25] transition-colors">Home</button>
+                <button onclick="showPage('catalog-page')" class="nav-link hover:text-[#bc6c25] transition-colors">Shop Catalog</button>
+                <button onclick="showPage('contact-page')" class="nav-link hover:text-[#bc6c25] transition-colors">Find Us</button>
+            </div>
+
+            <button onclick="showPage('catalog-page')" class="bg-[#283618] text-white px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-black transition-all">
+                Browse Shop
+            </button>
+        </div>
+    </nav>
+
+    <!-- PAGE: HOME -->
+    <main id="home-page" class="page-content active">
+        <!-- Hero -->
+        <section class="min-h-screen pt-32 pb-20 px-6 flex items-center bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-[#faedcd] via-[#fefae0] to-[#fefae0]">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8">
+                    <div class="inline-block px-4 py-1 rounded-full bg-[#606c38]/10 text-[#606c38] text-[10px] font-bold uppercase tracking-widest">
+                        Handcrafted Decor • Mangalhat, Hyderabad
+                    </div>
+                    <h1 class="text-6xl md:text-8xl leading-[1.1] text-[#283618]">
+                        Elevate Your <br>
+                        <span class="italic text-[#bc6c25] font-light">Spaces</span> with <br>
+                        S.R Flowers.
+                    </h1>
+                    <p class="text-lg text-gray-600 max-w-lg leading-relaxed">
+                        From exotic Chinese hanging flowers to designer iron stands, we bring Hyderabad the finest collection of artificial flora, bonsai, and interior greens.
+                    </p>
+                    <div class="flex flex-wrap gap-5 pt-4">
+                        <button onclick="showPage('catalog-page')" class="bg-[#bc6c25] text-white px-10 py-5 rounded-full font-bold text-sm uppercase tracking-widest shadow-xl hover:scale-105 transition-transform">View Full Collection</button>
+                        <div class="flex items-center gap-3 px-6 py-5 text-[#606c38]">
+                            <span class="text-2xl">✨</span>
+                            <span class="text-xs font-bold uppercase tracking-widest">Best Quality in Hyderabad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-[3rem] bg-[#dda15e]/20 overflow-hidden shadow-2xl border-[12px] border-white flex items-center justify-center p-12">
+                        <svg viewBox="0 0 200 200" class="w-full h-full opacity-60">
+                            <path d="M100 20 Q130 50 100 100 Q70 50 100 20" fill="#606c38" />
+                            <path d="M100 100 Q150 130 180 100 Q150 70 100 100" fill="#dda15e" />
+                            <path d="M100 100 Q50 130 20 100 Q50 70 100 100" fill="#bc6c25" />
+                        </svg>
+                    </div>
+                    <div class="absolute -bottom-8 -right-8 bg-white p-6 rounded-3xl shadow-2xl max-w-[200px]">
+                        <p class="text-[10px] uppercase font-bold text-gray-400 mb-2">Visit Shop</p>
+                        <p class="text-sm font-semibold text-[#283618]">Mangalhat, Hyderabad</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Highlights -->
+        <section class="py-24 px-6 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl text-[#283618] mb-6">Our Specialties</h2>
+                    <p class="text-gray-500 max-w-2xl mx-auto">We offer a vast range of decorative solutions for homes, events, and offices.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="category-card bg-[#fefae0] p-10 rounded-3xl text-center" onclick="showPage('catalog-page')">
+                        <div class="text-4xl mb-6">🏮</div>
+                        <h3 class="text-xl italic mb-3">Chinese Hanging</h3>
+                        <p class="text-xs text-gray-500">Elegant drooping florals for balconies and events.</p>
+                    </div>
+                    <div class="category-card bg-[#fefae0] p-10 rounded-3xl text-center" onclick="showPage('catalog-page')">
+                        <div class="text-4xl mb-6">🏺</div>
+                        <h3 class="text-xl italic mb-3">Designer Pots</h3>
+                        <p class="text-xs text-gray-500">Different types of pots in ceramic and plastic.</p>
+                    </div>
+                    <div class="category-card bg-[#fefae0] p-10 rounded-3xl text-center" onclick="showPage('catalog-page')">
+                        <div class="text-4xl mb-6">🪴</div>
+                        <h3 class="text-xl italic mb-3">Bonsai Art</h3>
+                        <p class="text-xs text-gray-500">Expertly crafted miniature trees of all types.</p>
+                    </div>
+                    <div class="category-card bg-[#fefae0] p-10 rounded-3xl text-center" onclick="showPage('catalog-page')">
+                        <div class="text-4xl mb-6">✨</div>
+                        <h3 class="text-xl italic mb-3">Metallic Bunches</h3>
+                        <p class="text-xs text-gray-500">Silver and Golden bunches for luxury decor.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PAGE: CATALOG -->
+    <main id="catalog-page" class="page-content pt-32 pb-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h2 class="text-5xl text-[#283618] mb-4">Complete Inventory</h2>
+                    <p class="text-gray-500">Everything from plants to raw materials.</p>
+                </div>
+                <div class="flex gap-4 overflow-x-auto pb-2 w-full md:w-auto">
+                    <span class="px-4 py-2 bg-[#bc6c25] text-white rounded-full text-xs font-bold whitespace-nowrap">All Items</span>
+                    <span class="px-4 py-2 bg-white border border-gray-200 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer hover:bg-[#faedcd]">Flowers</span>
+                    <span class="px-4 py-2 bg-white border border-gray-200 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer hover:bg-[#faedcd]">Bonsai</span>
+                    <span class="px-4 py-2 bg-white border border-gray-200 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer hover:bg-[#faedcd]">Hardware</span>
+                </div>
+            </div>
+
+            <div class="product-grid" id="product-container">
+                <!-- Products will be injected here via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- PAGE: CONTACT/ABOUT -->
+    <main id="contact-page" class="page-content pt-32 pb-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="bg-white rounded-[4rem] shadow-2xl overflow-hidden grid lg:grid-cols-2">
+                <div class="bg-[#283618] p-16 text-white">
+                    <h2 class="text-4xl brand-font mb-8 italic">Find S.R Flowers</h2>
+                    <div class="space-y-10">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.3em] opacity-50 mb-3">Store Location</p>
+                            <p class="text-xl font-medium leading-relaxed">Raj Medical Hall Lane,<br>Mangalhat, Hyderabad,<br>Telangana, India.</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.3em] opacity-50 mb-3">What We Stock</p>
+                            <ul class="text-sm grid grid-cols-2 gap-2 opacity-80">
+                                <li>• Potted Flowers</li>
+                                <li>• Bunch Flowers</li>
+                                <li>• Raw Materials</li>
+                                <li>• Sunflowers</li>
+                                <li>• Cherry Flowers</li>
+                                <li>• Iron Stands</li>
+                                <li>• Door Flowers</li>
+                                <li>• Wall Hangings</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-16">
+                    <h3 class="text-2xl brand-font mb-8">Send an Inquiry</h3>
+                    <form class="space-y-6">
+                        <input type="text" placeholder="Your Name" class="w-full border-b border-gray-200 py-3 outline-none focus:border-[#bc6c25]">
+                        <input type="tel" placeholder="Phone Number" class="w-full border-b border-gray-200 py-3 outline-none focus:border-[#bc6c25]">
+                        <select class="w-full border-b border-gray-200 py-3 outline-none focus:border-[#bc6c25] bg-transparent text-gray-500">
+                            <option>Interested in...</option>
+                            <option>Hanging Flowers</option>
+                            <option>Bonsai Collection</option>
+                            <option>Iron Stands/Pots</option>
+                            <option>Bulk Order</option>
+                        </select>
+                        <textarea placeholder="Tell us what you're looking for..." rows="3" class="w-full border-b border-gray-200 py-3 outline-none focus:border-[#bc6c25] resize-none"></textarea>
+                        <button type="submit" class="w-full bg-[#bc6c25] text-white py-5 rounded-2xl font-bold uppercase tracking-widest text-xs shadow-xl">Contact S.R Flowers</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-20 bg-white border-t border-[#faedcd]">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="brand-font text-3xl mb-4 text-[#606c38]">S.R Flowers</div>
+            <p class="text-xs tracking-widest text-gray-400 mb-8 uppercase">Raj Medical Hall, Mangalhat, Hyderabad</p>
+            <div class="flex justify-center space-x-10 text-xs font-bold uppercase tracking-[0.2em] mb-12">
+                <a href="#" class="hover:text-[#bc6c25]">Instagram</a>
+                <a href="#" class="hover:text-[#bc6c25]">WhatsApp</a>
+                <a href="#" class="hover:text-[#bc6c25]">Facebook</a>
+            </div>
+            <p class="text-[10px] text-gray-300">© 2024 S.R Flowers Studio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Inventory Data
+        const products = [
+            { name: "Chinese Hanging Flower", category: "Decor", price: "Custom", icon: "🏮" },
+            { name: "Premium Potted Flowers", category: "Flowers", price: "From ₹499", icon: "🪴" },
+            { name: "Exotic Bunch Flowers", category: "Flowers", price: "From ₹299", icon: "💐" },
+            { name: "Interior Plants", category: "Nature", price: "From ₹350", icon: "🌿" },
+            { name: "Golden Bunches", category: "Luxury", price: "Exquisite", icon: "✨" },
+            { name: "Silver Bunches", category: "Luxury", price: "Elegant", icon: "🌟" },
+            { name: "Artisanal Bonsai", category: "Bonsai", price: "Unique", icon: "🌳" },
+            { name: "Cherry Blossoms", category: "Flowers", price: "Premium", icon: "🌸" },
+            { name: "Designer Iron Stands", category: "Hardware", price: "Durable", icon: "🏗️" },
+            { name: "Wall Hanging Flowers", category: "Decor", price: "Handmade", icon: "🖼️" },
+            { name: "Raw Craft Materials", category: "Materials", price: "Wholesale", icon: "🧵" },
+            { name: "Decorative Door Flowers", category: "Decor", price: "Welcoming", icon: "🚪" },
+            { name: "Sunflowers Collection", category: "Flowers", price: "Bright", icon: "🌻" },
+            { name: "Shot Grass / Turf", category: "Nature", price: "Per sq ft", icon: "🌱" },
+            { name: "Ceramic & Plastic Pots", category: "Hardware", price: "Various", icon: "🏺" }
+        ];
+
+        // Page Routing System
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // Populate Catalog
+        const productContainer = document.getElementById('product-container');
+        products.forEach(p => {
+            const card = document.createElement('div');
+            card.className = "reveal bg-white p-8 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all border border-gray-100 flex flex-col items-center text-center";
+            card.innerHTML = `
+                <div class="w-24 h-24 bg-[#fefae0] rounded-full flex items-center justify-center text-4xl mb-6">${p.icon}</div>
+                <h3 class="text-xl italic mb-2">${p.name}</h3>
+                <span class="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-4">${p.category}</span>
+                <p class="text-[#606c38] font-bold text-sm">${p.price}</p>
+                <button class="mt-6 w-full py-3 bg-gray-50 rounded-xl text-xs font-bold hover:bg-[#bc6c25] hover:text-white transition-colors">Inquire Now</button>
+            `;
+            productContainer.appendChild(card);
+        });
+
+        // Reveal Animation
+        const reveal = () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 50) el.classList.add('active');
+            });
+        };
+        window.addEventListener('scroll', reveal);
+        window.addEventListener('load', reveal);
+
+        // Form Submission Mock
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = "Inquiry Received! We'll call you.";
+            btn.style.backgroundColor = "#606c38";
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
